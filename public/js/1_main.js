@@ -2,13 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const main = document.getElementById('main-content');
   const cache = {};
 
-  // ==========================
-  // 🟤 XỬ LÝ LOAD TRANG TỪ SIDEBAR
-  // ==========================
-  document.querySelectorAll('.sidebar a[data-page]').forEach(link => {
-    link.addEventListener('click', async e => {
-      e.preventDefault();
-      const page = link.dataset.page;
+  // Hàm load trang
+  const loadPage = async (page) => {
       if (!page || !main) return;
 
       // Nếu đã cache trang => dùng lại
@@ -35,6 +30,25 @@ document.addEventListener('DOMContentLoaded', () => {
         main.innerHTML = `<p style="color:red;">Không tải được ${page}</p>`;
         console.error(err);
       }
+  };
+
+  // Check URL params for auto-load
+  const urlParams = new URLSearchParams(window.location.search);
+  const pageParam = urlParams.get('page');
+  if (pageParam) {
+      loadPage(pageParam);
+      // Clean URL
+      window.history.replaceState({}, document.title, "/");
+  }
+
+  // ==========================
+  // 🟤 XỬ LÝ LOAD TRANG TỪ SIDEBAR
+  // ==========================
+  document.querySelectorAll('.sidebar a[data-page]').forEach(link => {
+    link.addEventListener('click', async e => {
+      e.preventDefault();
+      const page = link.dataset.page;
+      loadPage(page);
     });
   });
 

@@ -19,7 +19,11 @@ const NhapDiemThiTuyenSinhRoutes = require('./routes/NhapDiemThiTuyenSinhRoutes'
 const PhanCongChuNhiemBoMonRoutes = require('./routes/PhanCongChuNhiemBoMonRoutes');
 const QuanLyLopRoutes = require('./routes/QuanLyLopRoutes');
 const PhanLopRoutes = require('./routes/PhanLopRoutes');
-
+const XemDiemRoutes = require('./routes/XemDiemRoutes');
+const HocPhiRoutes = require('./routes/HocPhiRoutes');
+const XinPhepRoutes = require('./routes/XinPhepRoutes');
+const NhapHocRoutes = require('./routes/NhapHocRoutes');
+const ThongTinHSRoutes = require('./routes/ThongTinHSRoutes');
 
 const app = express();
 
@@ -50,8 +54,11 @@ app.use('/api/nhapdiemthituyensinh', NhapDiemThiTuyenSinhRoutes);
 app.use('/api/phancongchunhiembomon', PhanCongChuNhiemBoMonRoutes);
 app.use('/api/quanlylop', QuanLyLopRoutes);
 app.use('/api/phanlophocsinh', PhanLopRoutes);
-
-
+app.use('/api/xemdiem', XemDiemRoutes);
+app.use('/api/hocphi', HocPhiRoutes);
+app.use('/api/xinphep', XinPhepRoutes);
+app.use('/api/nhaphoc', NhapHocRoutes);
+app.use('/api/thongtinhs', ThongTinHSRoutes);
 
 // TRANG CHÍNH
 app.get('/', (req, res) => {

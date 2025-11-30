@@ -21,19 +21,19 @@ class DangNhapController {
 
       // Map vai trò và lưu session
      let role;
-if (user.LoaiTaiKhoan === 'HieuTruong') {
+if (user.LoaiTaiKhoan === 'Hiệu trưởng') {
   role = 'Hiệu trưởng';
-} else if (user.LoaiTaiKhoan === 'GiaoVien') {
+} else if (user.LoaiTaiKhoan === 'Giáo viên') {
   role = 'Giáo viên';
-} else if (user.LoaiTaiKhoan === 'HocSinh') {
+} else if (user.LoaiTaiKhoan === 'Học sinh') {
   role = 'Học sinh';
-} else if (user.LoaiTaiKhoan === 'GiaoVu') {
+} else if (user.LoaiTaiKhoan === 'Giáo vụ') {
   role = 'Giáo vụ';
-} else if (user.LoaiTaiKhoan === 'PhuHuynh') {
+} else if (user.LoaiTaiKhoan === 'Phụ huynh') {
   role = 'Phụ huynh';
-} else if (user.LoaiTaiKhoan === 'QuanTriVien') {
+} else if (user.LoaiTaiKhoan === 'Quản trị hệ thống') {
   role = 'Quản trị hệ thống';
-} else if (user.LoaiTaiKhoan === 'CanBoSGD') {   // Thêm dòng này
+} else if (user.LoaiTaiKhoan === 'Cán bộ SGD') {
   role = 'Cán bộ SGD';
 } else {
   role = user.LoaiTaiKhoan;
@@ -42,6 +42,7 @@ if (user.LoaiTaiKhoan === 'HieuTruong') {
       // Lưu session với đầy đủ thông tin cần thiết
       req.session.user = {
         username: user.TenTaiKhoan, // TenTaiKhoan chính là mã người dùng
+        userId: user.UserId, // Thêm UserId (MaHocSinh, MaGiaoVien, ...)
         role: role,
         isAuthenticated: true,
         LoaiTaiKhoan: user.LoaiTaiKhoan

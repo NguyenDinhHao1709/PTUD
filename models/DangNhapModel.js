@@ -11,17 +11,19 @@ class TaiKhoan {
           MatKhau,
           LoaiTaiKhoan,
           CASE 
-            WHEN LoaiTaiKhoan = 'HieuTruong' THEN 
-              (SELECT MaHieuTruong FROM HieuTruong WHERE TenTaiKhoan = ?)
-            WHEN LoaiTaiKhoan = 'GiaoVien' THEN 
-              (SELECT MaGiaoVien FROM GiaoVien WHERE TenTaiKhoan = ?)
-            WHEN LoaiTaiKhoan = 'HocSinh' THEN 
-              (SELECT MaHocSinh FROM HocSinh WHERE TenTaiKhoan = ?)
+            WHEN LoaiTaiKhoan = 'Hiệu trưởng' THEN 
+              (SELECT MaHieuTruong FROM HieuTruong WHERE MaHieuTruong = ?)
+            WHEN LoaiTaiKhoan = 'Giáo viên' THEN 
+              (SELECT MaGiaoVien FROM GiaoVien WHERE MaGiaoVien = ?)
+            WHEN LoaiTaiKhoan = 'Học sinh' THEN 
+              (SELECT MaHocSinh FROM HocSinh WHERE MaHocSinh = ?)
+            WHEN LoaiTaiKhoan = 'Phụ huynh' THEN 
+              (SELECT MaHocSinh FROM PhuHuynh WHERE SDT = ?)
             ELSE NULL
           END as UserId
         FROM TaiKhoan 
         WHERE TenTaiKhoan = ?`,
-        [username, username, username, username]
+        [username, username, username, username, username]
       );
 
       if (rows.length === 0) return null;

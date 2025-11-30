@@ -33,6 +33,7 @@ const DangKyModel = {
       );
 
       // Thêm vào bảng PhuHuynh
+      // Schema: HoTen, Email, SDT, MaHocSinh
       await conn.execute(
         `INSERT INTO PhuHuynh (HoTen, SDT, MaHocSinh)
          VALUES (?, ?, ?)`,

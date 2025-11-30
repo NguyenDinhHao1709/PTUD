@@ -17,20 +17,22 @@
         <li><a href="#" data-page="diemdanh">Điểm danh</a></li>
         <li><a href="#" data-page="giaobaitap">Giao bài tập</a></li>
         <li><a href="#" data-page="nhanxet">Nhận xét học sinh</a></li>
+        <li><a href="#" data-page="xinphep/duyet">Duyệt xin phép</a></li>
         <li><a href="#" data-page="xemthongkeketqua">Xem thống kê</a></li>
       <% } else if(user.role === 'Phụ huynh') { %>
-        <li><a href="#" data-page="xemdiemhocky_hanhkiem">Xem điểm học kỳ, hạnh kiểm</a></li>
-        <li><a href="#" data-page="xinphepnghihoc">Xin phép nghỉ học</a></li>
-        <li><a href="#" data-page="thanhtoanhocphi">Thanh toán học phí</a></li>
-        <li><a href="#" data-page="xacnhanthongtin">Chỉnh sửa thông tin con</a></li>
+        <li><a href="#" data-page="xemdiem">Xem điểm học kỳ, hạnh kiểm</a></li>
+        <li><a href="#" data-page="xinphep">Xin phép nghỉ học</a></li>
+        <li><a href="#" data-page="hocphi">Thanh toán học phí</a></li>
+        <li><a href="#" data-page="thongtinhs">Chỉnh sửa thông tin con</a></li>
       <% } else if(user.role === 'Thí sinh') { %>
         <li><a href="#" data-page="dangkytuyensinh">Đăng ký tuyển sinh</a></li>
         <li><a href="#" data-page="xemketquatuyensinh">Xem kết quả tuyển sinh</a></li>
-        <li><a href="#" data-page="xacnhannhaphoc">Xác nhận nhập học</a></li>
+        <li><a href="#" data-page="nhaphoc">Xác nhận nhập học</a></li>
       <% } else if(user.role === 'Học sinh') { %>
         <li><a href="#" data-page="xembaitap">Xem bài tập</a></li>
         <li><a href="#" data-page="xemtkb">Xem thời khóa biểu</a></li>
         <li><a href="#" data-page="xemdiem">Xem điểm</a></li>
+        <li><a href="#" data-page="nhaphoc">Xác nhận nhập học</a></li>
       <% } else if(user.role === 'Quản trị hệ thống') { %>
         <li><a href="#" data-page="taotk">Tạo & phân quyền tài khoản</a></li>
         <li><a href="#" data-page="quanlytruong">Quản lý trường</a></li>
